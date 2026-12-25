@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepali calendar</title>
+<meta name="description" content="A Bikram Sambat calendar from 2000 to 2090 with the English dates, and a converter both ways.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="sheet" aria-labelledby="month">
+    <div class="top">
+      <button type="button" id="prev" aria-label="Month before">‹</button>
+      <h1 id="month" aria-live="polite"></h1>
+      <button type="button" id="next" aria-label="Month after">›</button>
+    </div>
+    <p class="under"><span id="english"></span> <button type="button" id="home">Go to today</button></p>
+    <table id="days"></table>
+  </section>
+
+  <section class="side">
+    <p class="today" id="today"></p>
+
+    <form id="bs">
+      <h2>Nepali to English</h2>
+      <div class="fields">
+        <label>Year <input name="y" type="number" min="2000" max="2090" inputmode="numeric"></label>
+        <label>Month <select name="m"></select></label>
+        <label>Day <input name="d" type="number" min="1" max="32" inputmode="numeric"></label>
+      </div>
+      <output></output>
+    </form>
+
+    <form id="ad">
+      <h2>English to Nepali</h2>
+      <div class="fields"><label>Date <input name="date" type="date" min="1943-04-14" max="2034-04-13"></label></div>
+      <output></output>
+    </form>
+
+    <h2 id="lh"></h2>
+    <div id="year" class="year"></div>
+    <p class="note">Month lengths change from year to year and no formula gives them, so this page looks them up in a table.</p>
+    <p class="note"><a href="https://github.com/Codingincloud/nepali-calendar">Code on GitHub</a></p>
+  </section>
+</main>
+<noscript>This page needs JavaScript.</noscript>
+<script src="bs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
